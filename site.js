@@ -17,7 +17,7 @@ if (!preview) document.addEventListener('click', ev => {
 
 /* Pictures of a book: click one to see it large and leaf through the rest */
 document.querySelectorAll('[data-look]').forEach(page => {
-  const pics = [...page.querySelectorAll('.lead img, .gal img, .xp figure > img')], arrow = d => `<svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+  const pics = [...page.querySelectorAll('.lead > img, .gal figure > img')], arrow = d => `<svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
   const box = document.createElement('dialog'); box.className = 'look'; box.setAttribute('aria-label', 'Pictures');
   box.innerHTML = `<img alt=""><p></p><div><button type="button" aria-label="Previous picture">${arrow('M34 7H1M7 1 1 7l6 6')}</button><button type="button" aria-label="Next picture">${arrow('M0 7h33M27 1l6 6-6 6')}</button></div><button type="button" class="shut">Close</button>`;
   if (!pics.length) return; document.body.append(box); let n = 0, sx = 0;
@@ -348,7 +348,7 @@ if (stage) (() => {
    grows until it lies exactly where the work's own page shows it. Then that page opens. */
 document.addEventListener('click', ev => {
   const a = ev.target.closest('a[data-pic]');
-  if (!a || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!a || a.dataset.fit === 'none' || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   ev.preventDefault();
   if (document.querySelector('.lift')) return;
   const from = a.from || a.querySelector('.ph')?.getBoundingClientRect() || {left: innerWidth*.35, top: innerHeight*.35, width: innerWidth*.3, height: innerWidth*.17};
@@ -358,7 +358,7 @@ document.addEventListener('click', ev => {
   const land = () => {
     const root = document.documentElement, bar = [...document.querySelectorAll('.top')].find(t => t.offsetHeight), gap = parseFloat(getComputedStyle(bar).paddingLeft);
     const small = innerWidth <= 640, full = root.clientWidth - gap*2, ratio = im.naturalWidth/im.naturalHeight || 1.6, video = a.dataset.fit === 'video';
-    const brief = a.dataset.fit === 'brief', w = brief ? (innerWidth >= 1000 ? (full - gap*1.3)*.66 : full) : Math.min(full, video ? innerHeight*.86*ratio : Math.min(innerHeight*.84, 980)*ratio), h = w/ratio;
+    const brief = a.dataset.fit === 'brief', w = a.dataset.fit === 'full' ? full : brief ? (innerWidth >= 1000 ? (full - gap*1.3)*.66 : full) : Math.min(full, video ? innerHeight*.86*ratio : Math.min(innerHeight*.84, 980)*ratio), h = w/ratio;
     return {left: gap, top: bar.offsetHeight + (small ? 28 : 44) + 27 + (small ? 40 : 20), width: w, height: h};
   };
   const run = () => {

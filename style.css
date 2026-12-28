@@ -60,7 +60,7 @@ ul.wr li{padding:0 0 26px}.wr h2{font-weight:400;font-size:15.5px;margin-bottom:
 @media(max-width:640px){.tags span{font-size:12.5px}.hint{bottom:78px}.stage .kinds{left:var(--g);justify-content:flex-start;gap:0 14px;bottom:6px}.stage .kinds button{padding:6px 0;font-size:13px}.grid h2,.on span,.work h1{white-space:normal}.cols{grid-template-columns:minmax(0,1fr)}.band{position:static;gap:0 16px}.grid{gap:44px 14px}.grid li:nth-child(n){grid-column:1/-1;margin-top:0}.grid li:nth-child(3n+2){grid-column:1/10}.grid li:nth-child(3n){grid-column:4/-1}.top nav{gap:16px}.work,.page{padding-top:28px}.work .on{padding-left:var(--g)}.on ul{gap:24px 16px}.on li{width:calc(50% - 8px)}.on .ph{width:auto}.gal{gap:26px 14px}.gal figure{grid-column:1/-1}.gal .tall{grid-column:span 3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.lead img{max-height:min(84vh,980px);width:auto;max-width:100%}
+.lead img{max-height:min(84vh,980px);width:auto;max-width:100%}.lead.full img{max-height:none;width:100%}
 @media(max-width:999px){.now{bottom:52px}.hint{bottom:52px;left:auto;right:var(--g)}}@media(max-width:640px){.now{bottom:68px;font-size:13px;max-width:calc(100% - 2*var(--g));overflow:hidden;text-overflow:ellipsis}.hint{bottom:94px;left:var(--g);right:auto}}
 .gal .wide{grid-column:1/-1;flex-basis:100%;width:100%}.gal .wide img{width:100%;height:auto}
 .now em,.tags em{font-style:normal;color:var(--ink)}
@@ -148,3 +148,11 @@ html:not(.nogl) main:has(.stage)~.foot,html:not(.nogl) [data-view=home]:not([hid
 /* zine: cover and open pages keep their own shapes and meet at one height */
 [data-look=book] .gal{grid-template-columns:minmax(0,1.3325fr) minmax(0,1fr)}[data-look=book] .gal .tall{grid-column:span 1}
 @media(max-width:640px){[data-look=book] .gal .tall{grid-column:span 1}[data-look=book] .gal{gap:24px 14px}}
+
+/* experiments: pictures first, each opens its own page */
+.xg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(36px,4.4vw,60px) var(--gap);padding:0 var(--g);margin:0 0 96px;list-style:none}.xg li{grid-column:span 2}.xg li:nth-child(-n+2){grid-column:span 3}.xg li[hidden]{display:none}.xg a{display:block;text-decoration:none}.xg .ph{aspect-ratio:3/2;overflow:hidden;margin-bottom:9px;background:none}.xg img{width:100%;height:100%;object-fit:cover;display:block}.xg h2{font:400 15.5px/1.5 Caps,var(--sans);letter-spacing:.022em;margin:0}.xg p{color:var(--dim);font-size:13px;line-height:1.4;margin:0}
+.five5 .txt{margin-bottom:44px}.five5 .xg{margin-bottom:24px}
+.lead video{display:block;max-height:min(84vh,980px);width:auto;height:auto;max-width:100%}.lead .game{width:min(100%,calc(min(84vh,980px)*1.5))}.lead .pad{max-width:560px}.gal video{width:100%;height:auto;display:block}
+@media(max-width:640px){.xg{grid-template-columns:minmax(0,1fr);gap:32px 0}.xg li:nth-child(n){grid-column:1/-1}}
+.xg a[href*=succulent] img,.on a[href*=succulent] img{object-position:50% 27%}.xg a[href*=passing] img{object-position:50% 62%}
+.xg a[href*=wearable] img,.on a[href*=wearable] img{object-position:38% 50%}
